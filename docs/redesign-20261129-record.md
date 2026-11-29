@@ -96,6 +96,12 @@
 - 結果の原文: `/home/dev/projects/.agent-work/hifi-website-redesign-20261129/review-swe2max-screen-r2.txt`
 - 確認担当が確認できなかったこと: 実機 Safari/Firefox・実スマホでの描画と速さ、数え上げと目盛りの針の動きの途中経過（静止画のみ）、`inert` 非対応ブラウザでの挙動
 
+## 非公開の確認ページ（2026-11-29 22:20・利用者が画面で「確認ページを作る」を選択）
+
+- commit bbb51ad の `index.html` から、style と本文をそのまま写した確認用の1枚を Claude の非公開ページ（Artifact）として出した。開けるのは利用者本人だけ。場所（URL）は作業宣言 `/home/dev/projects/.agent-work/hifi-website--redesign-hifi-instrument-20261129.md` に記載。
+- 本番との違い: 題名を「Hi-Fi 新デザイン確認」にした／検索向けの説明・共有用の画像指定・アイコンの指定を省いた（見た目と動きには関係しない）。
+- 未確認: 確認ページ上での実際の表示と動き（AI 側からは開いて確かめられない）。
+
 ## 状態（2026-11-29 20:45）
 
 設置済み（手元の枝 `redesign/hifi-instrument-20261129`）・独立した確認 合格・push 未実施・本番未反映（公開は利用者の承認後）。
