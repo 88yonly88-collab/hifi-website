@@ -74,8 +74,9 @@
   img,svg,canvas{display:block}
   button{font:inherit;color:inherit}
   :focus-visible{outline:2px solid var(--amber-ink);outline-offset:3px;border-radius:2px}
-  .on-dark :focus-visible,.deck :focus-visible{outline-color:var(--amber)}
+  .on-dark :focus-visible,.deck :focus-visible,.m-menu :focus-visible,footer :focus-visible,.on-dark:focus-visible{outline-color:var(--amber)}
   .wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:var(--gut)}
+  main [id]{scroll-margin-top:100px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   h1,h2,h3{font-weight:800;line-height:1.3;letter-spacing:.01em;word-break:auto-phrase;text-wrap:balance}
@@ -186,9 +187,21 @@
   .sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);align-items:end;margin-bottom:clamp(40px,5.4vw,76px)}
   .sec-head .lead{margin-top:0}
 
+  /* ---------- 節の継ぎ目：目盛りのレール ---------- */
+  .rail{position:relative;height:26px;margin-bottom:clamp(36px,4.6vw,64px);
+    background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10px) 0 100%/100% 9px no-repeat,
+               repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 100px) 0 100%/100% 20px no-repeat;color:rgba(11,20,34,.55)}
+  .on-dark .rail{color:rgba(198,208,223,.5)}
+  .rail::after{content:"";position:absolute;bottom:-3px;left:0;width:3px;height:32px;background:var(--amber);box-shadow:0 0 12px rgba(255,176,32,.8);left:8%}
+  .co .rail{grid-column:1 / -1;margin-bottom:0}
+  @supports (animation-timeline:view()){
+    .rail::after{animation:rail linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes rail{from{left:2%}to{left:98%}}
+  }
+
   /* ---------- 考え方：届く範囲 ---------- */
   .creed h2{font-size:clamp(2rem,4.6vw,4.1rem);line-height:1.28;max-width:16em}
-  .creed .lead{font-size:1.125rem;margin-top:1.6em}
+  .creed .lead{font-size:clamp(1.0625rem,1.5vw,1.25rem);margin-top:1.6em;max-width:32em;color:var(--ink)}
   .reach{margin-top:clamp(48px,6vw,88px);display:grid;gap:34px;overflow:hidden;padding-bottom:4px}
   .reach-k{display:block;font-weight:700;font-size:1rem;margin-bottom:12px}
   .reach-bar{height:22px;position:relative;
@@ -212,7 +225,7 @@
   .knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
   .strip h3{font-size:clamp(1.3rem,1.9vw,1.7rem);line-height:1.4}
   .strip h3 small{display:block;font-family:var(--lat);font-weight:400;font-size:.75rem;letter-spacing:.12em;color:var(--ink-2);margin-top:8px;min-height:1.2em;transition:color .45s}
-  .strip p{font-size:.9375rem;line-height:1.9;color:var(--ink-2);margin-top:18px;transition:color .45s}
+  .strip p{font-size:1rem;line-height:1.9;color:var(--ink-2);margin-top:18px;transition:color .45s}
   .strip p b{color:var(--ink);font-weight:700;transition:color .45s}
   .meter{margin-top:auto;padding-top:30px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
   .meter i{height:16px;border-radius:2px;background:#D0D5DC;transition:background .25s calc(var(--i) * 38ms),box-shadow .25s calc(var(--i) * 38ms)}
@@ -255,13 +268,18 @@
 
   /* ---------- 実績の数字 ---------- */
   .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-  .fig{padding:34px clamp(16px,2.6vw,40px) 6px 0;border-right:1px solid var(--alu-lo)}
+  .fig{padding:44px clamp(16px,2.6vw,40px) 6px 0;border-right:1px solid var(--alu-lo);position:relative}
+  .fig::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px)}
+  .fig + .fig::before{left:clamp(16px,2.6vw,40px)}
+  .fig::after{content:"";position:absolute;left:0;top:-1px;height:5px;width:var(--lv,60%);background:var(--amber);transform-origin:left;scale:0 1;transition:scale 1.4s var(--ease) .15s}
+  .fig + .fig::after{left:clamp(16px,2.6vw,40px);width:calc(var(--lv,60%) - clamp(16px,2.6vw,40px))}
+  .figs.on .fig::after{scale:1 1}
   .fig + .fig{padding-left:clamp(16px,2.6vw,40px)}
   .fig:last-child{border-right:0}
   .fig .num{font-family:var(--lat);font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.15;white-space:nowrap}
   .fig .num.jp{font-family:var(--jp);font-weight:800}
   .fig .num small{font-family:var(--jp);font-weight:800;font-size:.42em;margin-left:4px}
-  .fig p{font-size:.9375rem;color:var(--ink-2);margin-top:12px;line-height:1.85;max-width:22em}
+  .fig p{font-size:1rem;color:var(--ink-2);margin-top:12px;line-height:1.85;max-width:22em}
   .fig p b{color:var(--ink)}
 
   /* ---------- AIの使い方：信号の流れ ---------- */
@@ -278,8 +296,8 @@
   .steps::before{content:"";position:absolute;left:36px;top:32px;bottom:32px;width:2px;background:rgba(198,208,223,.16)}
   .stp{position:relative;display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:0 12px;padding:14px 0;transition:opacity .45s}
   .stp .dot{justify-self:center;width:14px;height:14px;border-radius:50%;background:#26334A;box-shadow:0 0 0 5px #070D17;position:relative;z-index:1;transition:background .3s,box-shadow .4s}
-  .stp h4{font-size:1rem;font-weight:700;line-height:1.5}
-  .stp p{font-size:.8125rem;color:var(--silver);line-height:1.6}
+  .stp h4{font-size:1.0625rem;font-weight:700;line-height:1.5}
+  .stp p{font-size:.875rem;color:var(--silver);line-height:1.6}
   .stp .st{font-size:.8125rem;font-weight:700;color:var(--silver-2);white-space:nowrap;min-width:4em;text-align:right}
   .stp[data-state="wait"]{opacity:.78}
   .stp[data-state="run"] .dot{background:var(--amber);box-shadow:0 0 0 5px #070D17,0 0 18px 6px rgba(255,176,32,.7)}
@@ -288,6 +306,8 @@
   .stp[data-state="done"] .st{color:#fff}
   .stp[data-tip]::after{content:attr(data-tip);grid-column:2 / 4;font-size:.8125rem;line-height:1.75;color:var(--amber);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s,margin .45s var(--ease)}
   @media (hover:hover){.stp[data-tip]:hover{opacity:1}.stp[data-tip]:hover::after{max-height:6em;opacity:1;margin-top:8px}}
+  .stp[data-tip]:focus{opacity:1}.stp[data-tip]:focus::after{max-height:8em;opacity:1;margin-top:8px}
+  .stp{cursor:default;border-radius:4px}
   .chain-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(198,208,223,.16)}
   .chain-foot>div{padding:14px 20px;border-right:1px solid rgba(198,208,223,.16)}
   .chain-foot>div:last-child{border-right:0}
@@ -299,7 +319,7 @@
   .promise li + li{padding-left:18px}
   .promise li:last-child{border-right:0}
   .promise h3{font-size:1.0625rem;line-height:1.6}
-  .promise p{font-size:.875rem;color:var(--silver);line-height:1.85;margin-top:10px}
+  .promise p{font-size:1rem;color:var(--silver);line-height:1.85;margin-top:10px}
 
   /* ---------- 導入事例 ---------- */
   .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
@@ -308,12 +328,12 @@
   .case-tag{font-size:.8125rem;font-weight:700;color:var(--amber-ink);display:flex;align-items:center;gap:9px;margin-bottom:18px}
   .case-tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber)}
   .case h3{font-size:1.25rem;line-height:1.6}
-  .case>p{font-size:.9375rem;color:var(--ink-2);line-height:1.9;margin-top:12px}
+  .case>p{font-size:1rem;color:var(--ink-2);line-height:1.9;margin-top:12px}
   .ba{margin-top:auto;padding-top:24px}
   .ba div{display:grid;grid-template-columns:4.4em 1fr;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--alu-lo)}
   .ba .bl{font-size:.8125rem;font-weight:700;color:var(--ink-2)}
-  .ba .bv{font-size:.9375rem;color:var(--ink-2);line-height:1.6}
-  .ba .bv.big{font-weight:800;font-size:1.5rem;color:var(--ink);line-height:1.35}
+  .ba .bv{font-size:1rem;color:var(--ink-2);line-height:1.6}
+  .ba .bv.big{font-weight:800;font-size:clamp(1.4rem,1.9vw,1.7rem);color:var(--ink);line-height:1.3;white-space:nowrap}
 
   /* ---------- かんたん試算 ---------- */
   .sim{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4.4vw,72px);align-items:stretch}
@@ -328,7 +348,7 @@
   .sim-out .n small{font-family:var(--jp);font-weight:700;font-size:max(.36em,.8125rem);margin-left:8px;color:var(--silver)}
   .sim-out .n.a{color:var(--amber);text-shadow:0 0 22px rgba(255,176,32,.35)}
   .sim-out .n.a i{font-family:var(--jp);font-style:normal;font-weight:700;font-size:.45em;margin-right:8px}
-  .sim-out p{font-size:.9375rem;color:var(--silver);margin:18px 0 28px;line-height:1.9}
+  .sim-out p{font-size:1rem;color:var(--silver);margin:18px 0 28px;line-height:1.9}
   .sim-out .btn{align-self:flex-start;margin-top:auto}
 
   /* ---------- 流れ ---------- */
@@ -338,7 +358,7 @@
   .flow li{counter-increment:f;padding-right:clamp(16px,2.4vw,36px);position:relative}
   .flow li::before{content:counter(f);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--lat);font-size:.9375rem;position:relative;box-shadow:0 0 0 8px var(--alu-hi)}
   .flow h3{font-size:1.1875rem;margin:22px 0 8px;line-height:1.6}
-  .flow p{font-size:.9375rem;color:var(--ink-2);line-height:1.9}
+  .flow p{font-size:1rem;color:var(--ink-2);line-height:1.9}
 
   /* ---------- 会社概要 ---------- */
   .co{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5.4vw,96px);align-items:start}
@@ -362,7 +382,7 @@
   /* ---------- 相談 ---------- */
   .cta{background:var(--panel);color:#fff;text-align:center;padding-block:clamp(88px,11vw,160px);position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,140vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
-    background:repeating-radial-gradient(circle,transparent 0 13px,rgba(198,208,223,.07) 13px 14px);mask:radial-gradient(circle,#000 0 30%,transparent 68%)}
+    background:repeating-radial-gradient(circle,transparent 0 13px,rgba(198,208,223,.07) 13px 14px);-webkit-mask-image:radial-gradient(circle,#000 0 30%,transparent 68%);mask-image:radial-gradient(circle,#000 0 30%,transparent 68%)}
   .cta .wrap{position:relative}
   .cta h2{font-size:clamp(1.6rem,4.4vw,3.6rem);line-height:1.4;max-width:15em;margin-inline:auto}
   .cta p{color:var(--silver);max-width:30em;margin:22px auto 40px}
@@ -396,6 +416,7 @@
     .gnav,.top .btn{display:none}
     .menu-btn{display:grid}
     .top-in{min-height:64px}
+    main [id]{scroll-margin-top:84px}
     .hero-copy,.sec-head,.signal-grid,.sim,.co{grid-template-columns:1fr}
     .hero-copy{align-items:start;padding-top:28px}
     .sec-head{gap:18px}
@@ -406,7 +427,10 @@
     .flow li::before{position:absolute;left:0;top:0}
     .flow h3{margin-top:4px}
     .figs{grid-template-columns:1fr}
-    .fig,.fig + .fig{padding:28px 0 22px;border-right:0;border-bottom:1px solid var(--alu-lo)}
+    .fig,.fig + .fig{padding:40px 0 22px;border-right:0;border-bottom:1px solid var(--alu-lo)}
+    .fig + .fig::before,.fig + .fig::after{left:0}
+    .fig + .fig::after{width:var(--lv,60%)}
+    .figs{border-top:0}
     .deck-ctl{grid-template-columns:1fr}
     .stations{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dial{padding-top:0;margin-top:24px}
@@ -539,6 +563,7 @@
 <!-- ===== できること ===== -->
 <section class="sec" id="services" style="padding-top:0" aria-labelledby="svcH">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="sec-head">
       <h2 id="svcH">派手な提案より、止まらない仕組みを。</h2>
       <p class="lead">仕事は4つ。どれも「現場で実際に動き、成果が数字に出ること」を基準にお引き受けします。</p>
@@ -597,16 +622,16 @@
 <!-- ===== 実績の数字 ===== -->
 <section class="sec" style="padding-top:0" aria-label="実績">
   <div class="wrap">
-    <div class="figs">
-      <div class="fig">
-        <div class="num">−70<small>%</small></div>
+    <div class="figs" id="figs">
+      <div class="fig" style="--lv:70%">
+        <div class="num">−<span data-count="70">70</span><small>%</small></div>
         <p><b>運用経費の削減。</b>手作業だった管理業務を、自社開発のAIツールに置き換えた実測値です。</p>
       </div>
-      <div class="fig">
-        <div class="num">3,000<small>万</small></div>
+      <div class="fig" style="--lv:86%">
+        <div class="num"><span data-count="3000">3,000</span><small>万</small></div>
         <p><b>月間再生数。</b>担当者に頼らない「仕組みだけ」で運用するチャンネルの実績です。</p>
       </div>
-      <div class="fig">
+      <div class="fig" style="--lv:100%">
         <div class="num jp">銀の盾</div>
         <p><b>YouTube公式の受賞。</b>登録者10万人。仕組みの力を、数字で証明しました。</p>
       </div>
@@ -617,29 +642,30 @@
 <!-- ===== AIとの向き合い方 ===== -->
 <section class="sec signal on-dark" id="ai" aria-labelledby="aiH">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="signal-grid">
       <div>
         <h2 id="aiH">AIは、道具です。<br>主役は、御社の仕事。</h2>
-        <p class="lead">「AIを使っています」で終わらせません。どの工程にAIを入れ、どこで必ず人が確認するか。成果と安心の両方から逆算して設計するのが、私たちの仕事です。右は、その設計の一例です。</p>
+        <p class="lead">「AIを使っています」で終わらせません。どの工程にAIを入れ、どこで必ず人が確認するか。成果と安心の両方から逆算して設計するのが、私たちの仕事です。その設計の一例を、動く見本でご覧ください。</p>
       </div>
       <div>
         <div class="chain-cap"><b>導入すると、こう動く</b><span>モデルケース：毎朝 9:00 に自動実行</span></div>
         <div class="chain" id="demo">
           <div class="chain-head">朝の請求業務を自動で処理<small>DAILY-OPS</small></div>
           <div class="steps">
-            <div class="stp" data-state="wait" data-tip="基幹システム・メール・スプレッドシートなど、いまお使いの道具とそのまま連携します。">
+            <div class="stp" tabindex="0" data-state="wait" data-tip="基幹システム・メール・スプレッドシートなど、いまお使いの道具とそのまま連携します。">
               <span class="dot"></span><div><h4>昨日の受注データを集める</h4><p>142件を3つのシステムから自動で取得</p></div><span class="st">待機中</span>
             </div>
-            <div class="stp" data-state="wait" data-tip="御社の過去の処理パターンを学んだAIが内容を確認。確信が持てないものは自動で人に回します。">
+            <div class="stp" tabindex="0" data-state="wait" data-tip="御社の過去の処理パターンを学んだAIが内容を確認。確信が持てないものは自動で人に回します。">
               <span class="dot"></span><div><h4>内容をAIが確認・仕分け</h4><p>精度 99.2%。迷ったものは人へ回す</p></div><span class="st">待機中</span>
             </div>
-            <div class="stp" data-state="wait" data-tip="御社の書式・テンプレートに沿って自動作成。転記ミスや計算ミスが起きません。">
+            <div class="stp" tabindex="0" data-state="wait" data-tip="御社の書式・テンプレートに沿って自動作成。転記ミスや計算ミスが起きません。">
               <span class="dot"></span><div><h4>請求書をつくる</h4><p>142件をミスなく一括作成</p></div><span class="st">待機中</span>
             </div>
-            <div class="stp" data-state="wait" data-tip="全部を見る必要はありません。確認が必要な件だけが、普段お使いのチャットに届きます。">
+            <div class="stp" tabindex="0" data-state="wait" data-tip="全部を見る必要はありません。確認が必要な件だけが、普段お使いのチャットに届きます。">
               <span class="dot"></span><div><h4>気になるものだけ、人に知らせる</h4><p>4件を担当者のチャットへ通知</p></div><span class="st">待機中</span>
             </div>
-            <div class="stp" data-state="wait" data-tip="承認はボタンひとつ。誰がいつ承認したかの履歴も自動で残ります。">
+            <div class="stp" tabindex="0" data-state="wait" data-tip="承認はボタンひとつ。誰がいつ承認したかの履歴も自動で残ります。">
               <span class="dot"></span><div><h4>最後は人が承認する</h4><p>AI任せにしない、確認のひと手間</p></div><span class="st">待機中</span>
             </div>
           </div>
@@ -665,6 +691,7 @@
 <!-- ===== 導入事例 ===== -->
 <section class="sec" id="cases" aria-labelledby="caseH">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="sec-head">
       <h2 id="caseH">結果は、数字でご覧ください。</h2>
       <p class="lead">課題、施策、結果。実際の導入で出た変化をご紹介します。</p>
@@ -704,6 +731,7 @@
 <!-- ===== かんたん試算 ===== -->
 <section class="sec" id="simulate" style="padding-top:0" aria-labelledby="simH2">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="sec-head">
       <h2 id="simH2">御社の数字で、試してみてください。</h2>
       <p class="lead">毎日の決まった作業を思い浮かべて、3つのつまみを動かすだけ。仕組み化で取り戻せる時間と費用の目安が、その場でわかります。</p>
@@ -738,6 +766,7 @@
 <!-- ===== 流れ ===== -->
 <section class="sec flow-sec" aria-labelledby="flowH">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="sec-head">
       <h2 id="flowH">ご相談から導入まで</h2>
       <p class="lead">「何から相談すればいいかわからない」。多くのお客様が、その段階から始めています。</p>
@@ -754,6 +783,7 @@
 <!-- ===== 会社概要 ===== -->
 <section class="sec" id="company" aria-labelledby="coH">
   <div class="wrap co">
+    <div class="rail" aria-hidden="true"></div>
     <div>
       <h2 id="coH">確かな実体が、<br>安心の土台です。</h2>
       <p class="lead">横浜を拠点に9年目。銀行とのお取引もある法人として、契約・情報管理・運用まで誠実に対応します。</p>
@@ -772,6 +802,7 @@
 <!-- ===== よくあるご不安 ===== -->
 <section class="sec faq-sec" id="faq" aria-labelledby="faqH">
   <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
     <div class="sec-head">
       <h2 id="faqH">よくある、ご不安。</h2>
       <p class="lead">問い合わせの前に多くの方が迷われることを、先にお答えしておきます。</p>
@@ -845,7 +876,8 @@
   const top = $('top');
   addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 10), { passive: true });
   const mMenu = $('mMenu'), menuBtn = $('menuBtn');
-  const setMenu = open => { mMenu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+  const setMenu = open => { mMenu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
+    [top, document.querySelector('main'), document.querySelector('footer')].forEach(el => { el.inert = open; }); };   // 開いている間、裏の画面へキーボードが抜けない
   menuBtn.addEventListener('click', () => { setMenu(true); $('menuClose').focus(); });
   $('menuClose').addEventListener('click', () => { setMenu(false); menuBtn.focus(); });
   mMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -1050,6 +1082,15 @@
   const reach = $('reach');
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { reach.classList.add('on'); o.disconnect(); } }), { threshold: 0.5 }).observe(reach);
 
+  /* ---------- 実績の数字：見えたら数え上げる ---------- */
+  const figs = $('figs');
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect(); figs.classList.add('on'); if (reduce) return;
+    figs.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, st = performance.now();
+      const step = now => { const t = Math.min(1, (now - st) / 1400), v = 1 - Math.pow(1 - t, 3); el.textContent = fmt(Math.round(to * v)); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); });
+  }), { threshold: 0.4 }).observe(figs);
+
   /* ---------- 選局の目盛り（対象の現場） ---------- */
   const dial = $('dial'), tabs = [...dial.querySelectorAll('.station')];
   const pick = (i, focus) => {
@@ -1079,15 +1120,20 @@
   const steps = [...document.querySelectorAll('#demo .stp')];
   const labels = { wait: '待機中', run: '実行中', done: '完了' };
   const setState = (el, s) => { el.dataset.state = s; el.querySelector('.st').textContent = labels[s]; };
-  let idx = -1;
+  let idx = -1, demoOn = false, demoTimer = 0;
+  const later = (fn, ms) => { demoTimer = setTimeout(fn, ms); };
   function tick() {
+    if (!demoOn) return;
     if (idx >= 0 && idx < steps.length) setState(steps[idx], 'done');
     idx++;
-    if (idx < steps.length) { setState(steps[idx], 'run'); setTimeout(tick, 1700); }
-    else setTimeout(() => { steps.forEach(s => setState(s, 'wait')); idx = -1; setTimeout(tick, 900); }, 3600);
+    if (idx < steps.length) { setState(steps[idx], 'run'); later(tick, 1700); }
+    else later(() => { steps.forEach(s => setState(s, 'wait')); idx = -1; later(tick, 900); }, 3600);
   }
   if (reduce) steps.forEach(s => setState(s, 'done'));
-  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(tick, 800); } }), { threshold: 0.3 }); io.observe($('demo')); }
+  else new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !demoOn) { demoOn = true; later(tick, 800); }
+    else if (!e.isIntersecting && demoOn) { demoOn = false; clearTimeout(demoTimer); if (idx >= 0 && idx < steps.length) { setState(steps[idx], 'wait'); idx--; } }
+  }), { threshold: 0.15 }).observe($('demo'));
 
   /* ---------- 相談ボタン：マウスに少し寄ってくる ---------- */
   if (matchMedia('(hover:hover)').matches && !reduce) {
