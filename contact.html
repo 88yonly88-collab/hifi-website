@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>株式会社Hi-Fi｜相談する</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="stylesheet" href="page.css"><link rel="stylesheet" href="site.css">
+<style>
+.sub{background:linear-gradient(178deg,#e13f2c,#cf3021);color:var(--milk)}
+.sub h1{font-size:clamp(26px,3.4vw,42px);line-height:1.35;padding:18px 0 40px;white-space:normal;height:auto;letter-spacing:0;-webkit-text-stroke:0;font-weight:800}
+.sub h1 small{display:block;font:800 15px/1 system-ui,sans-serif;color:var(--gold);margin-bottom:12px}
+.page{padding:48px 0 72px}
+.page .inner{max-width:820px}
+.form{display:grid;gap:20px;background:#fff;border:1.5px solid var(--navy);border-radius:16px;box-shadow:6px 7px 0 var(--navy);padding:clamp(20px,3vw,34px)}
+.form label{display:grid;gap:7px;font-size:15px}
+.form label em{font-style:normal;font-size:12px;color:#fff;background:var(--red);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.form label i{font-style:normal;font-size:12px;color:#6b7684;margin-left:8px;font-weight:500}
+.form input,.form textarea{font:500 16px/1.6 inherit;font-family:inherit;padding:12px 14px;border:1.5px solid #c9c3b6;border-radius:10px;background:#fffdf8;width:100%}
+.form input:focus,.form textarea:focus{outline:3px solid #42a7ff;outline-offset:1px;border-color:var(--navy)}
+.form textarea{min-height:150px;resize:vertical}
+.form .agree{display:flex;gap:10px;align-items:center;font-weight:500}.form .agree input{width:20px;height:20px}
+.form button{justify-self:start;padding:15px 34px;border-radius:40px;background:var(--gold);color:var(--navy);font-size:17px;box-shadow:0 4px 0 #b78f00}
+.notice{margin-top:14px;font-size:13px;color:#6b7684;font-weight:500}
+.done{background:#fff;border:1.5px solid var(--navy);border-radius:16px;padding:28px;font-weight:500}
+.policy h2{font-size:20px;margin:30px 0 8px}.policy p,.policy li{font-weight:500;line-height:1.9}.policy ul{padding-left:1.3em}
+.draft{display:inline-block;background:var(--gold);border-radius:6px;padding:4px 10px;font-size:13px;margin-bottom:10px}
+</style></head><body>
+<div class="sub"><div class="inner"><header><a href="index.html" aria-label="トップへ戻る"><div class="logo"><svg viewBox="0 -3 168 34" class="brand" role="img" aria-label="Hi-Fi"><path fill="#ffd323" d="M0 12L9 0H35L26 12ZM14 29L23 17H49L40 29Z"/><path d="M64 0h7v11h13V0h7v29h-7V17H71v12h-7z M98 8h7v21h-7z M111 13h13v5h-13z M130 0h23v6h-16v6h14v6h-14v11h-7z M159 8h7v21h-7z" fill="#fffaf0"/><circle cx="101.5" cy="1.5" r="3.7" fill="#fffaf0"/><circle cx="162.5" cy="1.5" r="3.7" fill="#fffaf0"/></svg><span>御社専用のAIをつくる会社</span></div></a><nav><a href="index.html#service" class="nav-sub">できること</a><a href="index.html#company" class="nav-sub">会社概要</a><a href="contact.html">相談する</a></nav></header>
+<h1><small>Contact</small>まずは、いちばん面倒な仕事の話から。</h1></div></div>
+<main class="page"><div class="inner">
+<p style="font-weight:500;margin-bottom:24px">ご相談・お見積りは無料です。漠然としたお悩みのままで大丈夫です。</p>
+<form class="form" id="f" novalidate>
+<label for="nm"><span>お名前<em>必須</em></span><input id="nm" name="name" autocomplete="name" required></label>
+<label for="co"><span>会社名<i>任意</i></span><input id="co" name="company" autocomplete="organization"></label>
+<label for="ml"><span>メールアドレス<em>必須</em></span><input id="ml" name="email" type="email" autocomplete="email" required></label>
+<label for="tl"><span>電話番号<i>任意</i></span><input id="tl" name="tel" type="tel" autocomplete="tel"></label>
+<label for="msg"><span>ご相談内容<em>必須</em></span><textarea id="msg" name="message" required placeholder="例：毎朝の伝票入力に2時間かかっている。"></textarea></label>
+<label class="agree" for="ok"><input id="ok" type="checkbox" required><span><a href="privacy.html" style="text-decoration:underline">プライバシーポリシー</a>に同意する</span></label>
+<p id="err" role="alert" style="color:var(--red);font-weight:700" hidden></p>
+<button type="submit">内容を送る</button>
+</form>
+<div class="done" id="done" hidden><b>ありがとうございます。</b><p style="margin-top:6px">試作のページのため、実際には送信していません。公開時は、ここで受付が完了します。</p></div>
+<p class="notice">この画面は試作です。送り先はまだ設定していないため、入力内容はどこにも送られません。</p>
+</div></main>
+<script>{const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!x.checkValidity()));
+if(bad){err.textContent=bad.type==='checkbox'?'プライバシーポリシーへの同意が必要です。':(bad.closest('label').querySelector('span').firstChild.textContent.trim()+'を入力してください。');err.hidden=false;bad.focus();return}
+err.hidden=true;f.hidden=true;document.getElementById('done').hidden=false})}</script>
+<footer class="foot"><div class="inner"><div><b style="color:#fff">株式会社Hi-Fi</b><br>〒220-0004 神奈川県横浜市西区北幸2丁目10番地28 むつみビル3F</div>
+<nav aria-label="フッター"><a href="index.html">トップ</a><a href="index.html#service">できること</a><a href="index.html#company">会社概要</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
+<small>© 2026 High Fidelity Inc.</small></div></footer></body></html>

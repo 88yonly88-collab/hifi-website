@@ -1,0 +1,79 @@
+/* 下段の会社情報（2026-12-16 追加）。開閉カード、実績、進め方、会社概要、よくあるご不安、相談の帯、フッター、追従の相談ボタン。 */
+.more{padding:64px 0 72px;border-top:1px solid #dad5ca}
+.more+.more{padding-top:56px}
+.more .head{margin-bottom:30px}
+.more .head h2{display:inline;margin-right:14px}
+.more .head h2{font-size:clamp(26px,2.6vw,34px);line-height:1.25;letter-spacing:-.01em}
+.more .head span{font:800 15px/1 system-ui,sans-serif;color:var(--red);letter-spacing:.02em}
+.more .head p{font-weight:500;color:#3c4858;max-width:44em;margin-top:10px}
+/* 開閉カード */
+.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;align-items:start}
+.acc.one{grid-template-columns:minmax(0,1fr)}
+.acc details{background:#fff;border:1.5px solid var(--navy);border-radius:14px;box-shadow:6px 7px 0 var(--navy);transition:box-shadow .15s,transform .15s}
+.acc summary{list-style:none;cursor:pointer;padding:26px 24px 20px;text-align:center;border-radius:14px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:focus-visible{outline:3px solid #42a7ff;outline-offset:3px}
+.acc .t{display:inline;word-break:auto-phrase;font-size:clamp(19px,1.7vw,23px);line-height:1.5;background:linear-gradient(90deg,var(--gold),var(--red) 50%,var(--gold)) no-repeat 0 100%/100% 4px;padding-bottom:5px}
+.acc .s{display:block;margin-top:9px;font:500 14px/1.4 system-ui,sans-serif;color:#556274}
+.acc .k{display:inline-block;margin-bottom:8px;padding:2px 10px;border-radius:20px;background:var(--gold);font-size:12px;line-height:1.7}
+.acc summary:after{content:'';display:block;width:0;height:0;margin:14px auto 0;border:11px solid transparent;border-top:12px solid var(--navy);border-bottom:0;transition:transform .2s}
+.acc details[open] summary:after{transform:rotate(180deg)}
+.acc .body{padding:0 26px 26px;font-weight:500;line-height:1.85;color:#253244}
+.acc .body p+p{margin-top:.6em}
+.acc.left summary{text-align:left;padding:20px 22px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.acc.left summary:after{margin:0}
+.acc.left .t{background-size:0 0;padding:0;font-size:17px}
+@media(hover:hover){.acc details:hover{transform:translate(-1px,-1px);box-shadow:8px 9px 0 var(--navy)}}
+/* 実績 */
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;align-items:start}
+.wins .n{display:grid;place-items:center;width:118px;height:118px;margin:0 auto 12px;border-radius:50%;background:var(--gold);font-size:30px;line-height:1.1;letter-spacing:-.02em;text-align:center}
+.wins .t{font-size:clamp(17px,1.45vw,19px)}
+.wins .n small{display:block;font-size:13px;letter-spacing:0}
+.case{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:12px;font-size:14px}
+.case dt{color:#6b7684}.case dd{margin:0;font-weight:700}
+/* 進め方 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:20px 18px 20px;border-radius:14px;background:#fff;border:1.5px solid #dad5ca;font-weight:500;font-size:15px;line-height:1.75}
+.steps li b{display:block;font-size:18px;margin-bottom:6px;color:var(--navy)}
+.steps li:before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
+/* 会社概要とよくあるご不安 */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.co{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1.5px solid #dad5ca}
+.co th,.co td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #ece7dc;font-size:15px;line-height:1.7}
+.co th{width:7.5em;white-space:nowrap;color:#556274;font-weight:700;background:#fbf9f4}
+.co td{font-weight:500}
+.co tr:last-child th,.co tr:last-child td{border-bottom:0}
+.pair h3{font-size:21px;margin-bottom:16px}
+/* 相談の帯 */
+.ask{background:linear-gradient(178deg,#e13f2c,#cf3021);color:var(--milk)}
+.ask .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:52px 0}
+.ask h2{font-size:clamp(24px,2.5vw,32px);line-height:1.4}
+.ask p{margin-top:8px;font-weight:500}
+.ask a{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:40px;background:var(--gold);color:var(--navy);font-size:18px;box-shadow:0 4px 0 #b78f00;white-space:nowrap}
+/* フッター */
+.foot{background:var(--navy);color:#cdd5df;font-weight:500;font-size:14px}
+.foot .inner{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;padding:40px 0 30px}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:flex-end;align-self:start}
+.foot nav a:last-child{padding:0;background:none;border-radius:0}
+.foot small{grid-column:1/-1;color:#8693a3;font-size:12px}
+/* 追従の相談ボタン（小さく、冒頭と相談の帯が見えている間は出さない） */
+.float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:40px;background:var(--navy);color:var(--milk);font-size:15px;box-shadow:0 6px 18px #0b14243d;transition:opacity .25s,transform .25s}
+.float svg{width:22px;height:22px;flex:none;color:var(--gold)}
+.float.away{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+@media(hover:hover){.float:hover{background:#1b2d45}}
+@media(max-width:1023px){.pair{grid-template-columns:minmax(0,1fr);gap:40px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .more{padding:44px 0 50px}.more .head{margin-bottom:22px}
+ .acc,.wins{grid-template-columns:minmax(0,1fr);gap:16px}
+ .acc summary{padding:20px 18px 16px}.acc .body{padding:0 20px 22px}
+ .acc details{box-shadow:4px 5px 0 var(--navy)}
+ .wins .n{width:96px;height:96px;font-size:25px}
+ .steps{grid-template-columns:minmax(0,1fr);gap:12px}
+ .co th{width:5.2em;padding:12px 10px}.co td{padding:12px 12px;font-size:14px}
+ .ask .inner{grid-template-columns:minmax(0,1fr);padding:40px 0}
+ .ask a{justify-content:center}
+ .foot .inner{grid-template-columns:minmax(0,1fr)}.foot nav{justify-content:flex-start}
+ .float{padding:10px 14px 10px 12px;font-size:14px;right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.acc details,.acc summary:after,.float{transition:none}}
+@media(max-width:720px){nav .nav-sub{display:none}}
